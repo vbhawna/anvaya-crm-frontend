@@ -1,0 +1,99 @@
+.recent-leads {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.recent-leads-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recent-leads-header h5 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.recent-leads-header span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.recent-leads .table {
+  margin-bottom: 0;
+}
+
+.recent-leads thead th {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: #f8fafc;
+}
+
+.recent-leads tbody td {
+  font-size: 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.status-badge,
+.priority-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-new {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-contacted {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.status-qualified {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status-proposal {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.status-converted {
+  background-color: #ccfbf1;
+  color: #0f766e;
+}
+
+.status-lost {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Priority badges */
+
+.priority-high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority-medium {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.priority-low {
+  background-color: #dcfce7;
+  color: #15803d;
+}

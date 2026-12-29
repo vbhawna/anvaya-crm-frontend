@@ -1,4 +1,3 @@
-import api from "../services/api";
 import { useEffect, useState } from "react";
 import {
   Users,
@@ -10,39 +9,47 @@ import StatCard from "../components/dashboard/StatCard";
 import LeadStatusOverview from "../components/dashboard/LeadStatusOverview";
 import { getLeads } from "../services/leadService";
 import { getLeadStatusReport } from "../services/reportService";
+import QuickFilters from "../components/dashboard/QuickFilters";
+import RecentLeads from "../components/dashboard/RecentLeads";
+import QuickActions from "../components/dashboard/QuickActions";
 
 function Dashboard() {
   const [leads, setLeads] = useState([]);
   const [statusCounts, setStatusCounts] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState("All");
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Fetch leads whenever the selected status changes
   useEffect(() => {
-    const fetchDashboardData = async () => {
+    const fetchLeads = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const [leadsResponse, statusResponse] = await Promise.all([
-          getLeads({
-            page: 1,
-            limit: 5,
-            sortBy: "createdAt",
-            sortOrder: "desc",
-          }),
-          getLeadStatusReport(),
-        ]);
+        const params = {
+          page: 1,
+          limit: 5,
+          sortBy: "createdAt",
+          sortOrder: "desc",
+        };
 
-        setLeads(leadsResponse.data);
-        setStatusCounts(statusResponse.data);
+        // Apply status filter only when a specific status is selected
+        if (selectedStatus !== "All") {
+          params.status = selectedStatus;
+        }
+
+        const response = await getLeads(params);
+
+        setLeads(response.data);
 
       } catch (err) {
-        console.error("Dashboard API Error:", err);
+        console.error("Leads API Error:", err);
 
         setError(
           err.response?.data?.message ||
-          "Unable to load dashboard data."
+          "Unable to load leads."
         );
 
       } finally {
@@ -50,7 +57,23 @@ function Dashboard() {
       }
     };
 
-    fetchDashboardData();
+    fetchLeads();
+  }, [selectedStatus]);
+
+
+  // Fetch lead status report when Dashboard loads
+  useEffect(() => {
+    const fetchStatusReport = async () => {
+      try {
+        const response = await getLeadStatusReport();
+        setStatusCounts(response.data);
+      } catch (err) {
+        console.error("Status Report API Error:", err);
+        setError("Unable to load lead status report.");
+      }
+    };
+
+    fetchStatusReport();
   }, []);
 
   const getStatusCount = (status) => {
@@ -127,7 +150,26 @@ function Dashboard() {
 
       <div className="row g-4 mt-2">
         <div className="col-12 col-lg-6">
-            <LeadStatusOverview statusCounts={statusCounts} />
+          <LeadStatusOverview statusCounts={statusCounts} />
+        </div>
+
+        <div className="col-12 col-lg-6">
+          <QuickActions />
+        </div>
+      </div>
+
+      <div className="row g-4 mt-2">
+        <div className="col-12">
+          <QuickFilters
+            selectedStatus={selectedStatus}
+            onStatusChange={setSelectedStatus}
+          />
+        </div>
+      </div>
+
+      <div className="row g-4 mt-2">
+        <div className="col-12">
+          <RecentLeads leads={leads} />
         </div>
       </div>
 
